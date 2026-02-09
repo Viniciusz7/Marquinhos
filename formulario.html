@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Formulario</title>
+</head>
+<body>
+    <form id="form" onsubmit="submitForm(event)">
+        <fieldset>
+            <legend>Dados pessoais</legend>
+            
+            <label for="UserName">Nome</label>
+            <input type="text" id="UserName" name="UserName" required>
+            <br>
+            
+            <label for="UserNumberCPF">CPF</label>
+            <input type="text" id="UserNumberCPF" name="UserNumberCPF" 
+                   pattern="[0-9]{11}" placeholder="Digite apenas números">
+            <br>
+            
+            <label for="UserImagem">Upload do arquivo</label>
+            <input type="file" id="UserImagem" accept="image/*" name="UserImagem" multiple>
+            <br>
+            
+            <button type="submit">Enviar</button>
+            <button type="reset">Limpar</button>
+        </fieldset>
+    </form>
+
+    <script>
+        function submitForm(event) {
+            event.preventDefault();
+            
+            var nome = document.getElementById("UserName").value;
+            var number = document.getElementById("UserNumberCPF").value;
+            var userImagem = document.getElementById("UserImagem").files.length > 0 
+                             ? document.getElementById("UserImagem").files[0].name 
+                             : "Nenhum arquivo selecionado";
+            
+            var mensagem = `Nome: ${nome}%0A` +
+                           `CPF: ${number}%0A` +
+                           `Arquivo: ${userImagem}%0A`;
+            
+            var whatsappLink = `https://wa.me/5583986401789?text=${mensagem}`;
+            window.open(whatsappLink, '_blank');
+        }
+    </script>
+</body>
+</html>
